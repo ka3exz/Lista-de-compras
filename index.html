@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quicklist</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">≡</span>
+      quicklist
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <div class="container">
+
+    <!-- VOLTAR -->
+    <a class="back-link" onclick="/* JS: voltar para a página anterior */">
+      ← Voltar
+    </a>
+
+    <!-- TÍTULO -->
+    <h1>Compras da semana</h1>
+
+    <!-- INPUT + BOTÃO ADICIONAR -->
+    <div class="input-row">
+      <input
+        type="text"
+        id="input-item"
+        placeholder="Adicione um novo item"
+      />
+      <button class="btn-add" onclick="adicionarItem()">
+        Adicionar item
+      </button>
+    </div>
+
+    <!-- LISTA DE ITENS -->
+    <!-- JS: renderizar os itens da lista aqui dinamicamente -->
+    <ul class="list" id="lista">
+
+      <!-- EXEMPLO DE ITEM (JS vai gerar assim) -->
+      <li class="list-item">
+        <input type="checkbox" onchange="/* JS: marcar item como concluído */" />
+        <span class="item-text">Pão de forma</span>
+        <button class="btn-delete" onclick="/* JS: remover este item */">🗑</button>
+      </li>
+
+      <li class="list-item">
+        <input type="checkbox" onchange="/* JS: marcar item como concluído */" />
+        <span class="item-text">Café preto</span>
+        <button class="btn-delete" onclick="/* JS: remover este item */">🗑</button>
+      </li>
+
+      <li class="list-item">
+        <input type="checkbox" onchange="/* JS: marcar item como concluído */" />
+        <span class="item-text">Suco de laranja</span>
+        <button class="btn-delete" onclick="/* JS: remover este item */">🗑</button>
+      </li>
+
+      <li class="list-item">
+        <input type="checkbox" onchange="/* JS: marcar item como concluído */" />
+        <span class="item-text">Bolacha</span>
+        <button class="btn-delete" onclick="/* JS: remover este item */">🗑</button>
+      </li>
+
+    </ul>
+
+    <!-- NOTIFICAÇÃO (JS controla quando aparece) -->
+    <div class="notification" id="notificacao">
+      <span class="notif-icon">⚠</span>
+      <span class="notif-text">O item foi removido da lista</span>
+      <button class="btn-close" onclick="/* JS: fechar notificação */">✕</button>
+    </div>
+    <div class="notification" id="notificacao-erro">
+       <span class="notif-icon">⚠</span>
+       <span class="notif-text">Preencha o campo para adicionar um item</span>
+      <button class="btn-close">✕</button>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
